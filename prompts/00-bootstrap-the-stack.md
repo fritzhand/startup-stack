@@ -23,11 +23,14 @@ sources do not answer the question.
 
 Look in _inbox/ before anything else.
 
-If the material is coming through mail or drive connectors rather than files
-exported by hand, stage it first: save read-only exports into _inbox/, plus a
-redacted audit log of what was searched and what was excluded — secrets, tax
-IDs, unrelated projects (see docs/getting-material-in.md, Route 2). A live
-connection is not a source. Then carry on with this step.
+If the material comes through mail or drive connectors rather than files
+exported by hand, it must already be staged in _inbox/ before this prompt runs:
+read-only exports, plus a redacted audit log of what was searched and what was
+excluded — secrets, tax IDs, unrelated projects (see
+docs/getting-material-in.md, Route 2). Staging is done by me, or in a separate
+connector session; this prompt never writes to _inbox/. A live connection is
+not a source. If what I describe is not in _inbox/ yet, stop and ask me to
+stage it.
 
 If it is empty, stop. There is nothing to build from, and a stack written
 without sources is precisely the failure AGENTS.md describes. Tell me what to put
@@ -92,8 +95,10 @@ founder, not scaffolding to delete.
 
 Before counting anything as traction — signups, applications, call logs — check
 the email domains and names behind it. Flag disposable domains (yopmail and
-similar), placeholder names, and internal or agency test accounts, and leave
-them out of the count.
+similar), placeholder names, and internal or agency test accounts as
+[NEEDS VERIFICATION], and report how many there are. Leave one out of the count
+only when the sources show it was a test; a real customer can sign up with a
+disposable address.
 
 If the product was built by an agency or a freelancer, check in 04-product and
 06-operations:
@@ -143,7 +148,7 @@ Finish with a report, not a celebration. Tell me:
 - A visibly incomplete stack full of honest [TBD] markers is the goal. A
   polished, complete stack full of quiet guesses is the failure mode.
 
-Start with Step 1.
+Start with Step 0.
 ```
 
 ---
@@ -155,7 +160,7 @@ Start with Step 1.
 3. **Check for secrets before you commit.** Make sure nothing under `stack/` holds an API key, client secret, password or tax ID. A connector pull finds these more often than you would expect, and once committed they stay in the history.
 
 ```bash
-grep -rniE "api[_-]?key|client[_-]?secret|password|sk_live|private key|tax id" stack/
+grep -rniE "api[ _-]?key|client[ _-]?secret|password|sk_live|private key|tax id" stack/
 ```
 
 Read what it finds; most hits will be harmless words. Remove anything real before going on.
