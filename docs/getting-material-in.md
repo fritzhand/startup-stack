@@ -47,6 +47,15 @@ Where connectors genuinely beat exporting by hand: searching a large mailbox for
 
 Where they do not: your first hour. Exporting ten documents by hand is faster than setting up a connector, and the bootstrap needs files, not access.
 
+### Auditing a personal or mixed account
+
+Mail and drive connectors rarely scope cleanly to one company. On an account that also carries personal mail, a holding entity or a sibling project, four habits keep the pull clean and safe:
+
+- **Search in two passes.** A company turns up under more than one name: brand variants, voice-dictation typos, a parent LLC, a misspelled repository or server slug, a reused domain. Search the trading name first, pull out the legal entity, vendor domains and contractor addresses from what you find, then run a second pass on those.
+- **Filter the noise, and split by date.** Automated call alerts, calendar invites and social digests push the foundational emails past the result limit. Exclude the noisy senders (`-from:no-reply@...`) and run a separate older window (`before:YYYY/MM/DD`) so domain registrations, appointment letters and early research still surface.
+- **Redact before staging, and list what you left out.** Searching for your own company name will find API secrets emailed to a developer in plain text, tax documents carrying ID numbers, and projects that share the holding entity. None of it goes into `_inbox/`. Log a redacted line instead — *"secret emailed on YYYY-MM-DD, subject X — rotate"* — and write down which sibling folders and entities you excluded, so unrelated revenue never bleeds into the stack.
+- **Watch the export quirks.** If parallel exports hit a rate limit, export one document at a time. When a document comes out as markdown, strip embedded base64 images — a seven-line document with two logos can pass 60 KB — and note that the images remain in the original.
+
 ## Route 3 — websites
 
 Your own site and your competitors' sites are high-value input and tedious to copy by hand. [`tools/scrape-site.mjs`](../tools/) fetches a site into `_inbox/` as citable markdown — one file per page, each carrying its URL and fetch date:
