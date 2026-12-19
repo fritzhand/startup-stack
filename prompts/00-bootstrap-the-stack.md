@@ -23,6 +23,15 @@ sources do not answer the question.
 
 Look in _inbox/ before anything else.
 
+If the material comes through mail or drive connectors rather than files
+exported by hand, it must already be staged in _inbox/ before this prompt runs:
+read-only exports, plus a redacted audit log of what was searched and what was
+excluded — secrets, tax IDs, unrelated projects (see
+docs/getting-material-in.md, Route 2). Staging is done by me, or in a separate
+connector session; this prompt never writes to _inbox/. A live connection is
+not a source. If what I describe is not in _inbox/ yet, stop and ask me to
+stage it.
+
 If it is empty, stop. There is nothing to build from, and a stack written
 without sources is precisely the failure AGENTS.md describes. Tell me what to put
 in there: the deck, the business plan, the financial model, call transcripts,
@@ -84,6 +93,26 @@ Read the guidance text already in each template. It tells you what good looks
 like for that section. Keep the guidance blocks in place — they are for the
 founder, not scaffolding to delete.
 
+Before counting anything as traction — signups, applications, call logs — check
+the email domains and names behind it. Flag disposable domains (yopmail and
+similar), placeholder names, and internal or agency test accounts as
+[NEEDS VERIFICATION], and report how many there are. Leave one out of the count
+only when the sources show it was a test; a real customer can sign up with a
+disposable address.
+
+If the product was built by an agency or a freelancer, check in 04-product and
+06-operations:
+
+1. Whether the code repository and design files sit in the company's own
+   account or the agency's.
+2. Which third-party accounts — payments, email, video, hosting — a contractor
+   can still get into.
+3. Any unpaid milestone or missing IP assignment.
+
+Where the proposal, the live app and the legal terms disagree on pricing,
+features, recording or refunds, put the versions in one [CONFLICT] table with a
+citation for each. Do not blend them.
+
 ## Step 4 — Build the index
 
 Rewrite stack/INDEX.md so every row reflects reality: owner, date, status,
@@ -119,7 +148,7 @@ Finish with a report, not a celebration. Tell me:
 - A visibly incomplete stack full of honest [TBD] markers is the goal. A
   polished, complete stack full of quiet guesses is the failure mode.
 
-Start with Step 1.
+Start with Step 0.
 ```
 
 ---
@@ -128,12 +157,20 @@ Start with Step 1.
 
 1. **Read `stack/CONTEXT.md` line by line.** It will be confidently wrong in places. Fix it by hand.
 2. **Promote only what you have personally confirmed** to `status: source-of-truth`.
-3. **Commit.**
+3. **Check for secrets before you commit.** Make sure nothing under `stack/` holds an API key, client secret, password or tax ID. A connector pull finds these more often than you would expect, and once committed they stay in the history.
+
+```bash
+grep -rniE "api[ _-]?key|client[ _-]?secret|password|sk_live|private key|tax id" stack/
+```
+
+Read what it finds; most hits will be harmless words. Remove anything real before going on.
+
+4. **Commit.**
 
 ```bash
 git add -A && git commit -m "Stack v0.1 — bootstrapped"
 ```
 
-4. **Stop for today.** Do not try to correct all ten sections in one sitting. Correcting is slower than generating, and that asymmetry is the real cost of the method. Budget for it across a couple of weeks.
+5. **Stop for today.** Do not try to correct all ten sections in one sitting. Correcting is slower than generating, and that asymmetry is the real cost of the method. Budget for it across a couple of weeks.
 
 Next: [`02-gap-scan.md`](02-gap-scan.md).

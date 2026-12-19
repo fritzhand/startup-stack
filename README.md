@@ -133,7 +133,7 @@ node web/build.mjs      # markdown + web/assets → _site/   (zero dependencies,
 
 Site-wide settings live in [`site.config.json`](site.config.json) — name, tagline, base URL, repository, and `analyticsId` for a GA4 measurement ID. Leave `analyticsId` empty and no analytics tag is emitted at all; **if you fork this and keep `web/`, change it or clear it**, or your visitors are counted in someone else's property.
 
-**When you fork this as your own company's stack, delete `web/` and `.github/` — and `portfolio/` unless you are a programme.** They belong to this project, not to yours.
+**When you fork this as your own company's stack, delete `web/` and `.github/` — and `portfolio/` unless you are a programme.** They belong to this project, not to yours. The guides in `docs/` link their images from `web/infographics/`, so keep that one folder if you want them to show when you read the docs locally.
 
 ## Where this came from
 
